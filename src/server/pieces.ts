@@ -16,6 +16,7 @@ export const PIECES: Record<string, { supplier: string; cost: number; name?: str
   'BF-M01-C': { supplier: 'Camisa UV', cost: 42.9 },
   'BF-M01-S': { supplier: 'Bermuda Poliamida', cost: 42.9 },
   'BF-M02-R': { supplier: 'Regata UV', cost: 42.9 },
+  'BF-M03-S': { supplier: 'Short 2 em 1 UV', cost: 64.9 },
 }
 
 /** Sigla da cor no código (ex.: BF-M02-R-PRE-G). */

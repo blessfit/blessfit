@@ -112,10 +112,16 @@ import brisaRegataPretoCostas900 from '@/assets/img/brisa/regata-preto-costas-90
 import brisaRegataPretoFrente1600 from '@/assets/img/brisa/regata-preto-frente-1600.webp'
 import brisaRegataPretoFrente900 from '@/assets/img/brisa/regata-preto-frente-900.webp'
 // Fôlego e Aurora: as várias larguras de cada foto (nome-900.webp, nome-1600.webp, ...)
+import folegoConjuntoBrancoCostas1195 from '@/assets/img/folego/conjunto-branco-costas-1195.webp'
+import folegoConjuntoBrancoCostas900 from '@/assets/img/folego/conjunto-branco-costas-900.webp'
 import folegoConjuntoMarinhoCostas1600 from '@/assets/img/folego/conjunto-marinho-costas-1600.webp'
 import folegoConjuntoMarinhoCostas900 from '@/assets/img/folego/conjunto-marinho-costas-900.webp'
 import folegoConjuntoPretoCostas1600 from '@/assets/img/folego/conjunto-preto-costas-1600.webp'
 import folegoConjuntoPretoCostas900 from '@/assets/img/folego/conjunto-preto-costas-900.webp'
+import folegoRegataBrancoCostas1195 from '@/assets/img/folego/regata-branco-costas-1195.webp'
+import folegoRegataBrancoCostas900 from '@/assets/img/folego/regata-branco-costas-900.webp'
+import folegoRegataBrancoFrente1195 from '@/assets/img/folego/regata-branco-frente-1195.webp'
+import folegoRegataBrancoFrente900 from '@/assets/img/folego/regata-branco-frente-900.webp'
 import folegoRegataMarinhoCostas1600 from '@/assets/img/folego/regata-marinho-costas-1600.webp'
 import folegoRegataMarinhoCostas900 from '@/assets/img/folego/regata-marinho-costas-900.webp'
 import folegoRegataMarinhoFrente1600 from '@/assets/img/folego/regata-marinho-frente-1600.webp'
@@ -124,6 +130,11 @@ import folegoRegataPretoCostas1600 from '@/assets/img/folego/regata-preto-costas
 import folegoRegataPretoCostas900 from '@/assets/img/folego/regata-preto-costas-900.webp'
 import folegoRegataPretoFrente1600 from '@/assets/img/folego/regata-preto-frente-1600.webp'
 import folegoRegataPretoFrente900 from '@/assets/img/folego/regata-preto-frente-900.webp'
+// Shorts Ritmo (2 em 1, preto) — fotos geradas no Google Flow a partir da peça real
+import ritmoShortsPretoCostas1195 from '@/assets/img/ritmo/shorts-preto-costas-1195.webp'
+import ritmoShortsPretoCostas900 from '@/assets/img/ritmo/shorts-preto-costas-900.webp'
+import ritmoShortsPretoFrente1195 from '@/assets/img/ritmo/shorts-preto-frente-1195.webp'
+import ritmoShortsPretoFrente900 from '@/assets/img/ritmo/shorts-preto-frente-900.webp'
 import auroraConjuntoPretoCostas1600 from '@/assets/img/aurora/conjunto-preto-costas-1600.webp'
 import auroraConjuntoPretoCostas900 from '@/assets/img/aurora/conjunto-preto-costas-900.webp'
 import auroraConjuntoPretoFrente1600 from '@/assets/img/aurora/conjunto-preto-frente-1600.webp'
@@ -261,13 +272,19 @@ const BRISA = {
   leggingMarinhoCostas: brisa('legging-marinho-costas', 'Legging azul marinho de costas com o logo blessfit no cós', '50% 55%'),
 }
 
-// Regata masculina Fôlego (preto e azul marinho) — fotos geradas no Google Flow a partir das peças reais
+// Regata masculina Fôlego (preto, azul marinho e branco) — fotos geradas no Google Flow a partir das peças reais
 const folego = folder(
   {
+    'conjunto-branco-costas-1195': folegoConjuntoBrancoCostas1195,
+    'conjunto-branco-costas-900': folegoConjuntoBrancoCostas900,
     'conjunto-marinho-costas-1600': folegoConjuntoMarinhoCostas1600,
     'conjunto-marinho-costas-900': folegoConjuntoMarinhoCostas900,
     'conjunto-preto-costas-1600': folegoConjuntoPretoCostas1600,
     'conjunto-preto-costas-900': folegoConjuntoPretoCostas900,
+    'regata-branco-costas-1195': folegoRegataBrancoCostas1195,
+    'regata-branco-costas-900': folegoRegataBrancoCostas900,
+    'regata-branco-frente-1195': folegoRegataBrancoFrente1195,
+    'regata-branco-frente-900': folegoRegataBrancoFrente900,
     'regata-marinho-costas-1600': folegoRegataMarinhoCostas1600,
     'regata-marinho-costas-900': folegoRegataMarinhoCostas900,
     'regata-marinho-frente-1600': folegoRegataMarinhoFrente1600,
@@ -287,6 +304,25 @@ const FOLEGO = {
   regataMarinhoCostas: folego('regata-marinho-costas', 'Costas da regata masculina azul marinho com o logo blessfit', '50% 20%'),
   conjuntoPretoCostas: folego('conjunto-preto-costas', 'Modelo de costas com regata e shorts pretos Blessfit', '50% 30%'),
   conjuntoMarinhoCostas: folego('conjunto-marinho-costas', 'Modelo de costas com regata e shorts azul marinho Blessfit', '50% 30%'),
+  regataBrancoFrente: folego('regata-branco-frente', 'Regata masculina branca com o logo b.f azul marinho no peito', '50% 20%'),
+  regataBrancoCostas: folego('regata-branco-costas', 'Costas da regata masculina branca com o logo blessfit', '50% 20%'),
+  conjuntoBrancoCostas: folego('conjunto-branco-costas', 'Modelo de costas com regata branca e shorts preto Blessfit', '50% 30%'),
+}
+
+// Shorts Ritmo (2 em 1: shorts de cordão com bermuda de compressão por baixo)
+const ritmo = folder(
+  {
+    'shorts-preto-costas-1195': ritmoShortsPretoCostas1195,
+    'shorts-preto-costas-900': ritmoShortsPretoCostas900,
+    'shorts-preto-frente-1195': ritmoShortsPretoFrente1195,
+    'shorts-preto-frente-900': ritmoShortsPretoFrente900,
+  },
+  'ritmo',
+)
+
+const RITMO = {
+  shortsPretoFrente: ritmo('shorts-preto-frente', 'Shorts masculino 2 em 1 preto com cordão, logo b.f e bermuda de compressão por baixo', '50% 25%'),
+  shortsPretoCostas: ritmo('shorts-preto-costas', 'Shorts masculino 2 em 1 preto de costas, com bolso de zíper', '50% 25%'),
 }
 
 // Avaliações do Instagram — prints em 600 e 1170px (largura original do story)
@@ -403,6 +439,28 @@ export const IMAGES = {
       hover: FOLEGO.conjuntoMarinhoCostas,
       gallery: [FOLEGO.regataMarinhoCostas, IMPULSO.shortsMarinhoFrente, IMPULSO.shortsMarinhoCostas],
     },
+    'conjunto-folego-branco': {
+      main: FOLEGO.regataBrancoFrente,
+      hover: FOLEGO.conjuntoBrancoCostas,
+      gallery: [FOLEGO.regataBrancoCostas, IMPULSO.shortsPretoFrente, IMPULSO.shortsPretoCostas],
+    },
+    // Conjunto Ritmo: Regata Fôlego na cor do conjunto + Shorts Ritmo (sempre preto).
+    // A foto principal é o shorts 2 em 1, para o card não ficar igual ao do Conjunto Fôlego.
+    'conjunto-ritmo-preto': {
+      main: RITMO.shortsPretoFrente,
+      hover: FOLEGO.regataPretoFrente,
+      gallery: [FOLEGO.regataPretoCostas, RITMO.shortsPretoCostas],
+    },
+    'conjunto-ritmo-marinho': {
+      main: RITMO.shortsPretoFrente,
+      hover: FOLEGO.regataMarinhoFrente,
+      gallery: [FOLEGO.regataMarinhoCostas, RITMO.shortsPretoCostas],
+    },
+    'conjunto-ritmo-branco': {
+      main: RITMO.shortsPretoFrente,
+      hover: FOLEGO.regataBrancoFrente,
+      gallery: [FOLEGO.regataBrancoCostas, RITMO.shortsPretoCostas],
+    },
 
     // ——— Peças avulsas ———
     'regata-folego-preto': {
@@ -415,6 +473,12 @@ export const IMAGES = {
       hover: FOLEGO.regataMarinhoCostas,
       gallery: [FOLEGO.conjuntoMarinhoCostas],
     },
+    'regata-folego-branco': {
+      main: FOLEGO.regataBrancoFrente,
+      hover: FOLEGO.regataBrancoCostas,
+      gallery: [FOLEGO.conjuntoBrancoCostas],
+    },
+    'shorts-ritmo-preto': { main: RITMO.shortsPretoFrente, hover: RITMO.shortsPretoCostas },
     'top-mare-petroleo': { main: MARE.topFrente, hover: MARE.topCostas, gallery: [MARE.frente, MARE.costas] },
     'shorts-mare-petroleo': { main: MARE.shortsFrente, hover: MARE.shortsCostas, gallery: [MARE.frente] },
     'camiseta-impulso-preto': { main: IMPULSO.camisetaPreto, hover: IMPULSO.pretoCostas, gallery: [IMPULSO.pretoFrente] },
