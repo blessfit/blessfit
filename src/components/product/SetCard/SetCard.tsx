@@ -3,10 +3,8 @@ import styled from 'styled-components'
 import {
   Bag,
   Button,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Eye,
   IconButton,
   Picture,
   PriceTag,
@@ -14,6 +12,7 @@ import {
   Swatches,
 } from '@/components/ui'
 import type { Product, Variant } from '@/data/products'
+import { discountPercent } from '@/lib/price'
 import { media } from '@/styles/media'
 import { usePurchase } from '../usePurchase'
 
@@ -121,66 +120,44 @@ const Color = styled.span`
   }
 `
 
-const Tools = styled.div`
+/** Selo do desconto do conjunto em relação às peças compradas separadas (preço “de”). */
+const Off = styled.span`
   position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  gap: 8px;
-
-  svg {
-    width: 20px;
-    height: 20px;
-  }
+  top: 14px;
+  right: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--petrol);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 `
 
 const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: clamp(20px, 2.4vw, 28px);
+  gap: 20px;
+  padding: clamp(22px, 2.4vw, 28px);
 `
 
-const Ref = styled.p`
-  color: var(--text-faint);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/** Nome e cores ficam juntos: as bolinhas são a escolha do próprio conjunto. */
+const Head = styled.div`
+  display: grid;
+  gap: 12px;
 `
 
 const Name = styled.h3`
-  margin-top: -10px;
+  line-height: 1.15;
   font-size: clamp(1.3rem, 1.8vw, 1.55rem);
   font-weight: 800;
   letter-spacing: -0.03em;
 `
 
-const Text = styled.p`
-  color: var(--text-muted);
-  font-size: 14px;
-`
-
-const Pieces = styled.ul`
-  display: grid;
-  gap: 6px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  font-size: 13px;
-  font-weight: 600;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  svg {
-    width: 16px;
-    height: 16px;
-    color: var(--petrol);
-  }
+/** Tamanho logo abaixo das cores: as duas escolhas ficam juntas (12px, como nome e cores). */
+const Sizes = styled.div`
+  margin-top: -8px;
 `
 
 const Actions = styled.div`
@@ -198,10 +175,11 @@ const Hint = styled.p`
   line-height: 1.2;
 `
 
-/** Card editorial de conjunto: mostra as peças incluídas, descrição, tamanhos e compra. */
+/** Card editorial de conjunto: nome, cores, tamanhos, preço e compra. */
 export function SetCard({ product }: { product: Product }) {
   const p = usePurchase(product)
   const color = p.variant.color
+  const off = discountPercent(product.price, product.compareAt)
   const { images } = p.variant
   const photos = [images.main, images.hover, ...(images.gallery ?? [])]
   const [photo, setPhoto] = useState(0)
@@ -252,31 +230,18 @@ export function SetCard({ product }: { product: Product }) {
           <i style={{ background: color.hex }} />
           {color.name}
         </Color>
-        <Tools>
-          <IconButton $variant="float" type="button" aria-label={`Visualizar ${product.name}`} onClick={p.view}>
-            <Eye />
-          </IconButton>
-        </Tools>
+        {off > 0 && <Off>-{off}%</Off>}
       </Media>
 
       <Body>
-        <Ref>
-          {product.gender} · Ref. {product.ref}
-        </Ref>
-        <Name id={`set-${product.id}`}>{product.name}</Name>
-        <Text>{product.description}</Text>
-        <Swatches variants={product.variants} value={p.variant} onChange={changeColor} />
+        <Head>
+          <Name id={`set-${product.id}`}>{product.name}</Name>
+          <Swatches variants={product.variants} value={p.variant} onChange={changeColor} />
+        </Head>
 
-        <Pieces aria-label="Peças do conjunto">
-          {product.pieces.map((piece) => (
-            <li key={piece}>
-              <Check />
-              {piece}
-            </li>
-          ))}
-        </Pieces>
-
-        <SizePicker sizes={product.sizes} soldOut={p.variant.soldOut} value={p.size} onChange={p.choose} compact />
+        <Sizes>
+          <SizePicker sizes={product.sizes} soldOut={p.variant.soldOut} value={p.size} onChange={p.choose} compact />
+        </Sizes>
 
         <PriceTag price={product.price} pix={product.pix} compareAt={product.compareAt} />
 

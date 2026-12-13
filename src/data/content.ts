@@ -96,15 +96,15 @@ export type Review = {
   name: string
   /** @ da cliente no Instagram, sem o @ */
   handle?: string
-  /** Nota de 1 a 5 que ela deu às peças. */
-  rating: number
+  /** Nota de 1 a 5 que ela deu às peças. Sem nota (só a foto), as estrelas não aparecem. */
+  rating?: number
   /**
    * O que ela comprou: `id` do produto e nome da cor, como em data/catalog.ts. O selo “Comprou” do card
    * coloca essas peças na sacola sem tamanho, e a pessoa escolhe o tamanho lá.
    */
   items: { id: string; color: string }[]
-  /** A mensagem, do jeito que ela escreveu. */
-  text: string
+  /** A mensagem, do jeito que ela escreveu. Sem mensagem, o card mostra só a foto. */
+  text?: string
   photo: Img
   /** Link do post, reel ou destaque no Instagram. */
   url?: string
@@ -130,6 +130,17 @@ export const REVIEWS: Review[] = [
     items: [{ id: 'camiseta-impulso', color: 'Azul Marinho' }],
     text: 'Blessfit, obrigado por essa qualidade! Tecido geladinho, macio, com ótima elasticidade e conforto total pra treinar. Vale cada centavo!',
     photo: IMAGES.reviews.diego,
+  },
+  {
+    // só a foto e a nota, sem comentário
+    name: 'Davi Perdigão',
+    handle: 'daviperdigao_',
+    rating: 5,
+    items: [
+      { id: 'regata-folego', color: 'Preto' },
+      { id: 'shorts-impulso', color: 'Preto' },
+    ],
+    photo: IMAGES.reviews.davi,
   },
 ]
 

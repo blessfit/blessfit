@@ -33,7 +33,7 @@ export const ANNOUNCEMENTS: string[] = [
 
 export type NavItem = { href: `#${string}`; label: string }
 
-/** Menu principal. `#feminino` e `#masculino` abrem a aba certa em “Escolha seu conjunto”. */
+/** Menu principal. `#feminino` e `#masculino` levam às peças avulsas de cada linha. */
 export const NAV: NavItem[] = [
   { href: '#feminino', label: 'Feminino' },
   { href: '#masculino', label: 'Masculino' },

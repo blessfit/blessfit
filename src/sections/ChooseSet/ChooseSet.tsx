@@ -7,10 +7,10 @@ import { useCatalog } from '@/store/catalogContext'
 import { snapScroller } from '@/styles/mixins'
 import { media } from '@/styles/media'
 
-/** Abas com âncora: o menu “Feminino”/“Masculino” (#feminino/#masculino) rola até aqui e abre a aba certa. */
+/** Abas com âncora: #conjuntos-feminino/#conjuntos-masculino rolam até aqui e abrem a aba certa. */
 const TABS: { id: string; gender: Gender }[] = [
-  { id: 'feminino', gender: 'Feminino' },
-  { id: 'masculino', gender: 'Masculino' },
+  { id: 'conjuntos-feminino', gender: 'Feminino' },
+  { id: 'conjuntos-masculino', gender: 'Masculino' },
 ]
 
 const fromHash = (): Gender | null => TABS.find((t) => `#${t.id}` === window.location.hash)?.gender ?? null
@@ -62,7 +62,7 @@ export function ChooseSet() {
           id="conjuntos-title"
           eyebrow="Blusa + shorts"
           title="Escolha seu conjunto"
-          text="Três combinações femininas e três masculinas, prontas para o treino. Veja as peças de cada conjunto e escolha o seu tamanho."
+          text="Combinações prontas para o treino, mais em conta que as peças separadas. Escolha a cor e o seu tamanho."
           actions={
             <TabList role="tablist" aria-label="Linha">
               {TABS.map((tab) => (

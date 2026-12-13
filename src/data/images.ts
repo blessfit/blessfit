@@ -24,6 +24,8 @@ import shortsMen from '@/assets/img/shorts-men.webp'
 import teeMen from '@/assets/img/tee-men.webp'
 import topTeal from '@/assets/img/top-teal.webp'
 // Avaliações das clientes no Instagram (prints dos stories, 9:16)
+import avaliacaoDavi600 from '@/assets/img/avaliacoes/davi-600.webp'
+import avaliacaoDavi1200 from '@/assets/img/avaliacoes/davi-1200.webp'
 import avaliacaoDiego530 from '@/assets/img/avaliacoes/diego-530.webp'
 import avaliacaoSextou600 from '@/assets/img/avaliacoes/sextou-600.webp'
 import avaliacaoSextou1170 from '@/assets/img/avaliacoes/sextou-1170.webp'
@@ -290,7 +292,7 @@ const FOLEGO = {
 }
 
 // Avaliações do Instagram — prints em 600 e 1170px (largura original do story)
-const avaliacao = folder({ 'diego-530': avaliacaoDiego530, 'sextou-600': avaliacaoSextou600, 'sextou-1170': avaliacaoSextou1170 }, 'avaliacoes')
+const avaliacao = folder({ 'davi-600': avaliacaoDavi600, 'davi-1200': avaliacaoDavi1200, 'diego-530': avaliacaoDiego530, 'sextou-600': avaliacaoSextou600, 'sextou-1170': avaliacaoSextou1170 }, 'avaliacoes')
 
 // Conjunto Aurora (preto: top nadador + legging) — fotos geradas no Google Flow a partir das peças reais
 const aurora = folder(
@@ -480,6 +482,7 @@ export const IMAGES = {
       '50% 0%',
     ),
     diego: avaliacao('diego', 'Selfie do cliente no espelho da academia com a camiseta raglan azul marinho Impulso', '50% 40%'),
+    davi: avaliacao('davi', 'Cliente correndo em um parque com a regata Fôlego e o shorts Impulso pretos', '50% 30%'),
   },
 
   community: [

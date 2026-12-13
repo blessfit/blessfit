@@ -1,7 +1,6 @@
 import {
   Bag,
   Button,
-  Eye,
   Picture,
   PriceTag,
   SizePicker,
@@ -14,7 +13,7 @@ import { useCampaign } from '@/store/campaignContext'
 import { usePurchase } from '../usePurchase'
 import * as S from './ProductCard.styles'
 
-/** Card de produto da vitrine: foto grande, visualizar, cores, tamanhos, preço e compra. */
+/** Card de produto da vitrine: foto grande (abre o visualizar), desconto, cores, tamanhos, preço e compra. */
 export function ProductCard({ product }: { product: Product }) {
   const p = usePurchase(product)
   const off = discountPercent(product.price, product.compareAt)
@@ -38,18 +37,12 @@ export function ProductCard({ product }: { product: Product }) {
               <S.Badge>Leve {BLOUSE_TIERS[0].min}+</S.Badge>
             </>
           ) : (
-            <>
-              {product.badge && <S.Badge>{product.badge}</S.Badge>}
-              {off > 0 && <S.Badge $tone="sale">-{off}%</S.Badge>}
-            </>
+            product.badge && <S.Badge>{product.badge}</S.Badge>
           )}
         </S.Badges>
 
-        <S.Tools>
-          <S.Tool $variant="float" type="button" aria-label={`Visualizar ${product.name}`} onClick={p.view}>
-            <Eye />
-          </S.Tool>
-        </S.Tools>
+        {/* desconto da peça no canto da foto (na Black Friday quem fala é o selo da campanha) */}
+        {!blouseDeal && off > 0 && <S.Off>-{off}%</S.Off>}
       </S.Media>
 
       <S.Info>

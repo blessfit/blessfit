@@ -58,7 +58,7 @@ export function BlackFridayHero() {
         </S.Ladder>
 
         <S.Actions>
-          <Button variant="light" icon={ArrowRight} href="#blusas">
+          <Button variant="light" icon={ArrowRight} href="#pecas">
             Montar meu combo
           </Button>
           <Button variant="outlineLight" href="#categorias">
