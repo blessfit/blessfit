@@ -27,6 +27,22 @@ describe('estoque dos conjuntos', () => {
     ])
   })
 
+  it('conjunto Fôlego Branco usa o shorts Impulso Preto', () => {
+    expect(stockPiecesOf('conjunto-folego', 'Branco', 'M')).toEqual([
+      { id: 'regata-folego', color: 'Branco', size: 'M' },
+      { id: 'shorts-impulso', color: 'Preto', size: 'M' },
+    ])
+  })
+
+  it('conjunto Ritmo usa a regata Fôlego na cor do conjunto e o shorts Ritmo sempre Preto', () => {
+    for (const color of ['Preto', 'Azul Marinho', 'Branco']) {
+      expect(stockPiecesOf('conjunto-ritmo', color, 'G')).toEqual([
+        { id: 'regata-folego', color, size: 'G' },
+        { id: 'shorts-ritmo', color: 'Preto', size: 'G' },
+      ])
+    }
+  })
+
   it('disponível = menor quantidade entre as duas peças; peça sem controle não limita', () => {
     const l = live([
       ['camiseta-impulso', 'Preto', 'M', 4],
