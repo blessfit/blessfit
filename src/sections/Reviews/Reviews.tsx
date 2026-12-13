@@ -343,7 +343,7 @@ export function Reviews() {
               <button
                 type="button"
                 aria-haspopup="dialog"
-                aria-label={`Ver a avaliação de ${review.name} completa`}
+                aria-label={review.text ? `Ver a avaliação de ${review.name} completa` : `Ver a foto de ${review.name}`}
                 onClick={() => setZoomed(review)}
               >
                 <Photo>
@@ -354,9 +354,9 @@ export function Reviews() {
                 </Photo>
                 <Body>
                   <ReviewAuthor review={review} />
-                  <Stars rating={review.rating} />
-                  <blockquote>“{review.text}”</blockquote>
-                  <SeePost aria-hidden="true">Ver avaliação completa →</SeePost>
+                  {review.rating && <Stars rating={review.rating} />}
+                  {review.text && <blockquote>“{review.text}”</blockquote>}
+                  <SeePost aria-hidden="true">{review.text ? 'Ver avaliação completa →' : 'Ver foto →'}</SeePost>
                 </Body>
               </button>
               <Foot>
@@ -372,8 +372,8 @@ export function Reviews() {
               <Picture image={zoomed.photo} sizes="(max-width: 639px) 100vw, 480px" eager />
               <div>
                 <ReviewAuthor review={zoomed} />
-                <Stars rating={zoomed.rating} />
-                <blockquote>“{zoomed.text}”</blockquote>
+                {zoomed.rating && <Stars rating={zoomed.rating} />}
+                {zoomed.text && <blockquote>“{zoomed.text}”</blockquote>}
                 <Foot style={{ padding: 0 }}>
                   <BuyLook review={zoomed} onAdd={() => setZoomed(null)} />
                 </Foot>

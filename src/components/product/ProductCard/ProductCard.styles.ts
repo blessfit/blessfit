@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { IconButton } from '@/components/ui'
 import { media } from '@/styles/media'
 
 export const Hover = styled.div`
@@ -73,21 +72,19 @@ export const Badge = styled.span<{ $tone?: 'sale' }>`
   text-transform: uppercase;
 `
 
-export const Tools = styled.div`
+/** Selo do desconto da peça em relação ao preço “de”, no lugar do antigo botão de visualizar. */
+export const Off = styled.span`
   position: absolute;
   top: 12px;
   right: 12px;
-  display: grid;
-  gap: 8px;
-`
-
-export const Tool = styled(IconButton)`
-  color: var(--ink);
-
-  svg {
-    width: 20px;
-    height: 20px;
-  }
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--petrol);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 `
 
 export const Info = styled.div`

@@ -34,8 +34,12 @@ export function StorePage() {
       )}
       {/* <Launches /> */}
       <Categories />
+      {/* peças avulsas primeiro (feminino, depois masculino), e então os conjuntos */}
+      <div id="pecas">
+        <Pieces gender="Feminino" tone="paper" />
+        <Pieces gender="Masculino" tone="white" />
+      </div>
       <ChooseSet />
-      <Pieces />
       <Benefits />
       <About />
       <Reviews />
